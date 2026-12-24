@@ -10,6 +10,10 @@
   <b>Software libre bajo licencia GNU AGPL-3.0</b>
 </p>
 
+<p align="center">
+  <img src="docs/captura_inicio.png" alt="Pantalla de inicio de DEUS MACHINA | TOOLS, con todas sus herramientas" width="900">
+</p>
+
 ---
 
 ## Descarga / Download
