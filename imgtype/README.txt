@@ -1,5 +1,5 @@
 ================================================================================
-                       DEUS MACHINA | TOOLS — Versión 3.1
+                       DEUS MACHINA | TOOLS — Versión 4.0
 ================================================================================
 
 
@@ -27,6 +27,45 @@ El instalador (~1.7 GB) está en GitHub Releases:
   https://github.com/DoMiNaTh0R/DEUS-MACHINA-TOOLS/releases/latest
 
 Código fuente: https://github.com/DoMiNaTh0R/DEUS-MACHINA-TOOLS
+
+
+NOVEDADES DE LA VERSIÓN 4.0
+---------------------------
+
+- Sin parpadeos: al abrir la app ya no aparecen ni desaparecen ventanas solas, y
+  el cuadro para elegir archivos ya no se va a segundo plano.
+- Interfaz nueva con PySide6 (Qt): barra lateral siempre visible, ventana
+  redimensionable, los temas tiñen toda la interfaz e iconos nuevos. Se
+  conservan el Menú de Herramientas y el color de cada módulo.
+- 19 temas: los 8 de siempre, retocados, y 11 nuevos: 4 oscuros y 7 claros.
+- Se ve bien en cualquier pantalla: crece al maximizar y se adapta a 1080p,
+  1440p y 4K, al 100, 125 o 150 % de Windows.
+- Soltar archivos o carpetas en cualquier parte, con el color del módulo que
+  los recibe; si no son del módulo abierto, la app pregunta a cuál van. Cada
+  lista tiene además sus botones Agregar archivos y Agregar carpeta.
+- Renombrador más claro: nombre actual -> nombre nuevo en columnas y las
+  reglas en un panel a la derecha.
+- Actividad: todo lo que la app está haciendo, de todos los módulos, y lo que
+  terminó hace poco.
+- Ajustes: tema, tarjeta gráfica, actualizaciones, descargas y carpeta de datos
+  en un solo lugar.
+- Aviso de Windows cuando termina un trabajo largo con la app en segundo plano,
+  y atajos: Ctrl+1 a Ctrl+9 (módulos, en el orden de la barra lateral), Ctrl+0
+  o Esc (Inicio) y Ctrl+O (buscar archivos).
+- Transcripción en vivo que cambia de idioma cuando tú cambias.
+- Metadatos: al editar, "Guardar como copia" viene activado y deja intacto tu
+  archivo original.
+- Varios enlaces de una vez en Descargas y YouTube → Texto, y la opción de unir
+  todo un lote en un solo archivo en el Extractor de texto y en Transcripción,
+  en el orden que tú elijas.
+- PDF buscable: el Extractor de texto le pone a un PDF escaneado una capa de
+  texto invisible, palabra por palabra, para buscar y copiar sin que la hoja
+  cambie.
+- Más herramientas de PDF: dividir por rangos, cada N páginas o por página;
+  elegir resolución y páginas al pasar a imágenes; sacar las imágenes de dentro
+  en su calidad original; PDF a Word; escala de grises y Reparar.
+- Arranque más rápido y menos memoria: cada librería se carga cuando su módulo
+  la necesita.
 
 
 NOVEDADES DE LA VERSIÓN 3.1
@@ -155,18 +194,19 @@ Componente          Cuándo se descarga  Tamaño aprox.        Dónde queda
 Modelos faster-     Al usar             150 MB – 3 GB según  Caché de Hugging
 whisper             transcripción con   el modelo            Face (~/.cache/hugg
                     ese modelo                               ingface/hub/)
-Modelo u2net        Al usar "Remover    ~170 MB              %LOCALAPPDATA%\DEUS
-(quitar fondo)      Fondo" por primera                       MACHINA\DeusMachina
-                    vez                                      Tools\rembg_models\
+Modelo BiRefNet     Al usar "Quitar     ~224 MB              %LOCALAPPDATA%\DEUS
+(quitar fondo ·     fondo" por primera                       MACHINA\DeusMachina
+Fino)               vez (viene elegido)                      Tools\rembg_models\
+Modelo u2net        Solo si eliges el   ~176 MB              %LOCALAPPDATA%\DEUS
+(quitar fondo ·     modelo «Rápido»                          MACHINA\DeusMachina
+Rápido)                                                      Tools\rembg_models\
 Deno (runtime de    Antes de una        ~40 MB               %LOCALAPPDATA%\DEUS
 JavaScript)         descarga que lo                          MACHINA\DeusMachina
                     necesite (después                        Tools\tools\deno\
                     se actualiza solo)
-spotDL              Al pegar el primer  ~50 MB               Entorno de la
-                    enlace de Spotify                        aplicación
 
 Los modelos de OCR (PP-OCRv6 de PaddleOCR y los de RapidOCR) sí vienen incluidos
-con la aplicación, en tools\paddleocr.
+con la aplicación, en tools\paddleocr. spotDL también viene incluido.
 
 Las ejecuciones posteriores no requieren descarga.
 
@@ -187,6 +227,10 @@ que se realiza una conexión son:
   (incluidos subtítulos).
 - Búsqueda de letras de canciones (LRCLIB, YouTube Music y otros proveedores),
   solo cuando usas esa opción.
+- SponsorBlock (sponsor.ajay.app), solo si lo enciendes en Descargas →
+  Configuración → Opciones avanzadas: se consulta qué tramos de cada video de
+  YouTube están marcados. Sus datos tienen licencia CC BY-NC-SA 4.0 (uso no
+  comercial).
 - Actualización de yt-dlp desde el botón integrado en la app (con verificación
   de firma SHA-256).
 - Búsqueda de actualizaciones de la app y de Deno en GitHub, como máximo una vez
@@ -267,6 +311,15 @@ Documentación y licencia: https://pymupdf.readthedocs.io/
 
 Otros componentes
 
+PySide6 / Qt — LGPL v3
+Interfaz gráfica. Se distribuye sin modificar y como bibliotecas separadas en la
+carpeta del programa, así que pueden sustituirse por otra versión compatible.
+Proyecto: https://www.qt.io/qt-for-python
+
+Lucide — ISC
+Iconos de la interfaz.
+Proyecto: https://lucide.dev
+
 PaddleOCR / PaddlePaddle / PaddleX — Apache 2.0
 Motor de OCR principal (modelos PP-OCRv6) y su framework. Se ejecuta en un
 proceso independiente de la aplicación.
@@ -281,13 +334,14 @@ Motor de transcripción (implementación optimizada de Whisper, de OpenAI, tambi
 MIT).
 Proyecto: https://github.com/SYSTRAN/faster-whisper
 
-rembg + u2net — MIT
-Eliminación de fondos en imágenes.
+rembg — MIT · BiRefNet — MIT · u2net — Apache 2.0
+Eliminación de fondos en imágenes: la librería y sus dos modelos.
 Proyecto: https://github.com/danielgatis/rembg
 
 yt-dlp — Unlicense · spotDL — MIT · Deno — MIT
 Descarga de contenido multimedia y runtime de JavaScript necesario para resolver
-los retos de YouTube. Se ejecutan como procesos externos.
+los retos de YouTube. yt-dlp se usa como librería dentro de la aplicación;
+spotDL y Deno se ejecutan como procesos externos.
 
 NVIDIA CUDA Runtime y cuDNN
 Este software incluye librerías dinámicas redistribuibles de NVIDIA, utilizadas
@@ -352,7 +406,7 @@ Kevin González (DoMiNaTh0R)
 ================================================================================
 
 ================================================================================
-                       DEUS MACHINA | TOOLS — Version 3.1
+                       DEUS MACHINA | TOOLS — Version 4.0
 ================================================================================
 
 
@@ -379,6 +433,43 @@ The installer (~1.7 GB) is available on GitHub Releases:
   https://github.com/DoMiNaTh0R/DEUS-MACHINA-TOOLS/releases/latest
 
 Source code: https://github.com/DoMiNaTh0R/DEUS-MACHINA-TOOLS
+
+
+WHAT'S NEW IN VERSION 4.0
+-------------------------
+
+- No more flicker: windows no longer appear and disappear by themselves when the
+  app opens, and the file picker no longer drops behind.
+- New interface built with PySide6 (Qt): an always-visible sidebar, a resizable
+  window, themes that tint the whole interface, and new icons. The Tools Menu
+  and each module's color are kept.
+- 19 themes: the original 8, refined, plus 11 new ones: 4 dark and 7 light.
+- Looks right on any screen: it grows when maximized and adapts to 1080p,
+  1440p and 4K, at 100, 125 or 150 % Windows scaling.
+- Drop files or folders anywhere, in the color of the module that receives
+  them; if they do not belong to the open module, the app asks where they go.
+  Every list also has its Add files and Add folder buttons.
+- A clearer Renamer: current name -> new name in columns, with the rules in a
+  panel on the right.
+- Activity: everything the app is doing, across all modules, and what finished
+  recently.
+- Settings: theme, graphics card, updates, downloads and the data folder in one
+  place.
+- Windows notification when a long job finishes while the app is in the
+  background, and shortcuts: Ctrl+1 to Ctrl+9 (modules, in sidebar order),
+  Ctrl+0 or Esc (Home) and Ctrl+O (browse for files).
+- Live transcription that switches language when you do.
+- Metadata: when editing, "Save as a copy" is on by default and leaves your
+  original file untouched.
+- Many links at once in Downloads and YouTube → Text, and the option to join a
+  whole batch into one file in the Text Extractor and Transcription, in the
+  order you choose.
+- Searchable PDF: the Text Extractor adds an invisible text layer to a scanned
+  PDF, word by word, so you can search and copy without the page changing.
+- More PDF tools: split by ranges, every N pages or per page; choose resolution
+  and pages when exporting images; extract embedded images in their original
+  quality; PDF to Word; grayscale and Repair.
+- Faster startup and less memory: each library loads when its module needs it.
 
 
 WHAT'S NEW IN VERSION 3.1
@@ -502,19 +593,19 @@ Component           When it is          Approx. size         Where it is stored
 faster-whisper      When transcribing   150 MB – 3 GB        Hugging Face cache
 models              with that model     depending on the     (~/.cache/huggingfa
                                         model                ce/hub/)
-u2net model         First time you use  ~170 MB              %LOCALAPPDATA%\DEUS
-(background         "Remove                                  MACHINA\DeusMachina
-removal)            Background"                              Tools\rembg_models\
+BiRefNet model      First time you use  ~224 MB              %LOCALAPPDATA%\DEUS
+(background         "Quitar fondo" (it                       MACHINA\DeusMachina
+removal · Fine)     is preselected)                          Tools\rembg_models\
+u2net model         Only if you choose  ~176 MB              %LOCALAPPDATA%\DEUS
+(background         the "Rápido" (fast)                      MACHINA\DeusMachina
+removal · Fast)     model                                    Tools\rembg_models\
 Deno (JavaScript    Before a download   ~40 MB               %LOCALAPPDATA%\DEUS
 runtime)            that needs it                            MACHINA\DeusMachina
                     (then it updates                         Tools\tools\deno\
                     itself)
-spotDL              When you paste      ~50 MB               Application
-                    your first Spotify                       environment
-                    link
 
 The OCR models (PaddleOCR's PP-OCRv6 and RapidOCR's own) are included with the
-application, under tools\paddleocr.
+application, under tools\paddleocr. spotDL is included too.
 
 Subsequent runs do not require a download.
 
@@ -535,6 +626,9 @@ which a connection is made are:
   (subtitles included).
 - Looking up song lyrics (LRCLIB, YouTube Music and other providers), only when
   you use that option.
+- SponsorBlock (sponsor.ajay.app), only if you enable it in Downloads → Settings
+  → Advanced options: it asks which sections of each YouTube video are marked.
+  Its data is licensed under CC BY-NC-SA 4.0 (non-commercial use).
 - Updating yt-dlp via the built-in button in the app (with SHA-256 signature
   verification).
 - Checking GitHub for app and Deno updates, at most once a day (and the
@@ -611,6 +705,15 @@ Documentation and license: https://pymupdf.readthedocs.io/
 
 Other components
 
+PySide6 / Qt — LGPL v3
+Graphical interface. Distributed unmodified and as separate libraries in the
+program folder, so they can be replaced with another compatible version.
+Project: https://www.qt.io/qt-for-python
+
+Lucide — ISC
+Interface icons.
+Project: https://lucide.dev
+
 PaddleOCR / PaddlePaddle / PaddleX — Apache 2.0
 Main OCR engine (PP-OCRv6 models) and its framework. Runs in a process separate
 from the application.
@@ -624,13 +727,14 @@ faster-whisper / CTranslate2 — MIT
 Transcription engine (optimized implementation of OpenAI's Whisper, also MIT).
 Project: https://github.com/SYSTRAN/faster-whisper
 
-rembg + u2net — MIT
-Background removal for images.
+rembg — MIT · BiRefNet — MIT · u2net — Apache 2.0
+Background removal for images: the library and its two models.
 Project: https://github.com/danielgatis/rembg
 
 yt-dlp — Unlicense · spotDL — MIT · Deno — MIT
 Media downloading and the JavaScript runtime required to solve YouTube's
-challenges. They run as external processes.
+challenges. yt-dlp is used as a library inside the application; spotDL and Deno
+run as external processes.
 
 NVIDIA CUDA Runtime and cuDNN
 This software includes NVIDIA redistributable dynamic libraries, used only to

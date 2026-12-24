@@ -1,0 +1,6 @@
+# Solo para desarrollar y correr las pruebas (tests/): no entra al ejecutable.
+#   build_env_DMT\Scripts\python.exe -m pip install -r textos\requirements-dev.txt
+#   build_env_DMT\Scripts\python.exe -m pytest tests
+pytest==9.2.0
+pytest-qt==4.5.0
+pyflakes==4.1.0

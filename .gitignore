@@ -16,14 +16,20 @@ instalacion_venv_dmt.log
 .cache/
 
 # Archivos propios del autor que NO se publican
-# (version_info.txt lo genera build_pyinstaller.py al compilar)
+# (version_info.txt lo genera apoyo/build_pyinstaller.py al compilar)
 version_info.txt
 diagnostico_cuda.py
 generar_licencias.py
 licencias_extra.json
 build_nuitka.py
+medir_ventanas.py
+medir_driver_dialogo.py
+captura_ui.py
+LINKS DE PRUEBA APP.txt
 
 # Cosas locales
+.pytest_cache/
+z Pruebas 2/
 Instalador/
 *.whl
 *.pfx

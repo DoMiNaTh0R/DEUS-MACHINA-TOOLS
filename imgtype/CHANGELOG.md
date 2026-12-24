@@ -1,5 +1,590 @@
 # CHANGELOG — Deus Machina Tools
 
+# —— Novedades v4.0 ——
+
+---
+---
+
+# 🇲🇽 ESPAÑOL
+
+---
+
+## 📋 Resumen para el usuario
+
+La 4.0 es la versión **sin parpadeos y con interfaz nueva**. Hasta la 3.1, al abrir la app aparecían y desaparecían ventanas durante un buen rato, y el cuadro para elegir archivos se iba a segundo plano varias veces. Era porque la app preparaba seis ventanas por adelantado mostrándolas y ocultándolas, y cada una le quitaba el primer plano a lo que estuvieras usando. Eso ya no existe.
+
+La interfaz pasó de CustomTkinter a **PySide6 (Qt)**. Se ve más moderna, pero conserva lo de siempre: los 8 temas, el color de cada módulo, el Menú de Herramientas, las mismas opciones, los mismos nombres de salida y tu configuración. Además hay **11 temas nuevos, claros y oscuros**, y la interfaz **crece con la ventana**: se ve bien maximizada y en 1080p, 1440p o 4K, al 100, 125 o 150 % de Windows. Por dentro, el programa dejó de ser un solo archivo de 25 mil líneas y ahora está ordenado por carpetas, con pruebas automáticas.
+
+Al actualizar no se pierde nada: la configuración, los modelos descargados y el historial del Renombrador se quedan donde están.
+
+---
+
+## 🚀 Nuevas Funciones
+
+### 1.- Interfaz nueva
+
+- **Barra lateral siempre visible**, con el trabajo en curso de cada módulo, en lugar de ir y volver con "← Menú". El logo de arriba se ve más grande.
+- **Ventana redimensionable**, con el diseño a dos columnas que aprovecha el ancho y una barra inferior fija con el progreso y la acción.
+- **Cada pantalla lleva arriba una banda con el color de su módulo**, y las opciones van en un panel a la derecha: si la ventana es baja, el panel se desplaza en lugar de cortarse.
+- **Los temas tiñen toda la interfaz**, no solo el fondo. El tema ahora se elige en **Ajustes**.
+- **Iconos nuevos** (Lucide) en lugar de emojis, y una sola tipografía de texto (antes se mezclaban Arial, Roboto y JetBrains). JetBrains Mono se queda en títulos y botones principales.
+- **Avisos que no bloquean:** la mayoría de los mensajes aparecen abajo a la derecha y se van solos.
+- Barra de título de Windows del color del tema, conservando el acoplado y el redimensionado.
+
+### 2.- Soltar archivos en cualquier parte
+
+Puedes soltar archivos, **o una carpeta completa**, sobre cualquier parte de la ventana. Si son del módulo abierto, entran ahí; si no, la app pregunta a cuál van. Mientras arrastras, la ventana se tiñe con **el color y el icono del módulo** que los va a recibir.
+
+Por eso desaparecieron los cuadros de "Arrastra aquí": cada lista tiene sus botones **Agregar archivos** y **Agregar carpeta** y, mientras está vacía, una pantalla que explica qué hacer (un clic en ella también abre el buscador).
+
+### 3.- 19 temas, claros y oscuros
+
+A los 8 de siempre se suman **4 oscuros** (Abyssal Tide, Mocha Forge, Storm Slate y Velvet Dusk) y **7 claros** (Marble Dawn, Arctic Frost, Sakura Mist, Sage Paper, Lavender Haze, Peach Ember y Lagoon Breeze). En los claros, los colores de cada módulo se oscurecen lo justo para leerse. La cabecera de cada módulo lleva su color puro, con las letras en blanco, para que no se pierda contra el fondo del tema. Los temas de siempre tienen el fondo un poco retocado para que el texto contraste mejor, y el cambio de tema se aplica al momento, sin cerrar nada.
+
+### 4.- Se ve bien en cualquier pantalla
+
+Al maximizar o en un monitor grande, las letras y los controles **crecen un poco** (hasta 30 % en 1440p y 65 % en 4K al 100 %) en vez de quedar pequeños en medio de espacio vacío. En **1080p al 150 %** la ventana ahora cabe completa: antes pedía más alto del que deja la pantalla. Los iconos y el logo se dibujan a la resolución real de la pantalla, así que no se ven borrosos al 125 ni al 150 %.
+
+### 5.- Renombrador más claro
+
+La lista muestra cada archivo en columnas, **nombre actual → nombre nuevo**, con su número y el icono de su tipo; los nombres repetidos se marcan en rojo. Las reglas pasan a un panel a la derecha, ordenadas en bloques (Nombre, Información extra, Numeración y Estilo), y cada fila se puede quitar con su X.
+
+### 6.- Metadatos: guardar como copia
+
+Al editar metadatos hay una casilla **Guardar como copia**, activada de entrada: los cambios van a una copia «_editado» y tu archivo original queda intacto. Si la desactivas se escribe sobre el original, como antes (en video siempre se crea una copia). La elección se recuerda.
+
+### 7.- Varios enlaces de una vez
+
+**YouTube Downloader** y **YouTube → Texto** tienen un botón **Varios enlaces** que abre una ventana para pegar muchos enlaces, uno por línea. La ventana cuenta cuántos son válidos e ignora las líneas que no son enlaces o están repetidas. Al aceptar, todos se trabajan solos con la configuración que tengas elegida: en Descargas entran a la cola (hasta 3 a la vez) y en YouTube → Texto se transcriben uno tras otro con el modelo cargado una sola vez. Si uno falla, se sigue con el siguiente y al final se dice cuáles no se pudieron.
+
+### 8.- Todo el lote en un solo archivo
+
+El **Extractor de texto** tiene la casilla **Unir todo en un solo .txt**, y **Transcripción** (Archivos y YouTube → Texto) la casilla **Unir todo en un solo archivo**. Con ella, todo lo de un lote queda en un único archivo, uno tras otro y con el nombre de cada uno, en lugar de un archivo por cada uno. Funciona con el formato elegido: en .txt cada parte lleva su título; en .srt y .vtt los tiempos siguen de un archivo al siguiente, como si los audios sonaran seguidos, y el .vtt marca dónde empieza cada uno. Cada resultado se escribe en cuanto termina, así que si detienes el lote lo ya hecho se queda. La casilla se recuerda.
+
+**Tú decides el orden:** las listas del Extractor de texto y de Transcripción ahora se pueden ordenar. Mueve una fila con el ratón, usa las flechas, o el botón **Ordenar** (por nombre A → Z o Z → A contando los números como una persona —«cap 2» antes que «cap 10»—, por fecha, o invertir). El archivo único sale en ese orden; en YouTube → Texto, en el orden en que pegas los enlaces.
+
+### 9.- PDF buscable
+
+El **Extractor de texto** tiene una segunda salida: **PDF buscable**. A un PDF escaneado (o a una imagen) le agrega una capa de texto invisible para poder **buscar, seleccionar y copiar**, y lo guarda como «_buscable.pdf». La hoja se ve exactamente igual: no se vuelve a dibujar ni se recomprime nada, solo se le pone el texto encima.
+
+- **Cada palabra queda sobre la suya.** El texto se coloca palabra por palabra y se estira a lo ancho hasta medir lo mismo que la palabra de la imagen, así la tipografía del escaneo no importa. Medido con escaneos de prueba: menos de 1 punto de desvío en promedio.
+- **Funciona con hojas difíciles:** giradas (como las deja el escáner), recortadas, torcidas un par de grados, o acostadas. Si la hoja viene de lado, se lee enderezada y el texto vuelve a su sitio.
+- **Se selecciona de corrido:** al arrastrar el ratón, la selección sigue el orden de lectura, renglón por renglón, sin brincar a otras partes de la hoja. Cada recuadro, columna o párrafo se recorre completo antes de pasar al siguiente, y las tablas («Folio: 419773») se leen por filas, de izquierda a derecha. Probado con PDFium, el motor de Edge y Chrome, en carteles, infografías y escaneos con dos hojas encimadas.
+- **Las palabras salen separadas al copiar,** también las de una letra («a», «y»), y en cualquier idioma: la capa usa una fuente sin letras (la técnica de Tesseract y OCRmyPDF) con un espacio real entre palabra y palabra.
+- **Sin basura en las fotos:** lo que el motor lee con poca confianza (letras de logotipos y fotos) no se agrega.
+- **Solo donde hace falta:** las páginas que ya traen texto no se tocan. Al terminar, la app vuelve a abrir el resultado y comprueba que cada palabra quedó donde debía; si alguna página no cuadra, lo dice.
+
+### 10.- PDF: más herramientas
+
+- **Unir:** puedes ponerle **nombre** al PDF unido, y se **conservan los marcadores** (el índice) de cada archivo, con uno nuevo por cada archivo unido.
+- **Dividir:** además de extraer páginas a un solo PDF, ahora puede sacar **un PDF por cada rango**, **uno cada N páginas** o **uno por página**.
+- **PDF a imágenes:** eliges la **resolución** (72, 144, 200 o 300 DPI) y **qué páginas**. Y una opción nueva, **Las de dentro**, saca las fotos e ilustraciones que el PDF trae guardadas, en su calidad original y sin volver a comprimirlas.
+- **PDF a Word:** crea un .docx editable con el texto, su formato básico (negritas, cursivas, tamaños, colores, alineación), tablas sencillas e imágenes, en orden de lectura. No es un calco del diseño. Si el PDF es un escaneo, hazlo buscable antes.
+- **Escala de grises** en Comprimir: deja todo el PDF en grises («_gris.pdf»).
+- **Reparar** (pestaña nueva): intenta recuperar PDF dañados o que no abren y guarda una copia «_reparado.pdf». Si no se puede rescatar nada, lo dice en vez de entregar una hoja en blanco.
+
+### 11.- Actividad
+
+Una página con todo lo que la app está haciendo, de todos los módulos a la vez, con su avance y un botón para detenerlo, y lo que **terminó hace poco**, con un botón para abrir la carpeta. La barra lateral muestra el contador.
+
+### 12.- Ajustes
+
+Reúne en un solo lugar el tema, los datos de la tarjeta gráfica, las actualizaciones, la configuración de descargas y la carpeta de datos y registros de la app. Cada sección tiene su degradado y su icono para ubicarla de un vistazo (Descargas en rojo, la tarjeta gráfica con su dibujo, los datos con una caja) y, en una ventana ancha, van a dos columnas.
+
+### 13.- Aviso de Windows
+
+Cuando un trabajo de más de 30 segundos termina con la app en segundo plano, Windows te avisa.
+
+### 14.- Atajos de teclado
+
+**Ctrl+1 a Ctrl+9** abren cada módulo en el mismo orden que la barra lateral (el Menú de Herramientas sigue ese orden y muestra el atajo de cada uno), **Ctrl+0** o **Esc** regresan a Inicio y **Ctrl+O** abre el cuadro para buscar archivos.
+
+### 15.- Video: opciones avanzadas
+
+Cada pestaña tiene un bloque **Opciones avanzadas** que se abre y se cierra. Cerrado no estorba, pero dice cuántas opciones tienes cambiadas («2 activas»), para que nada te sorprenda en el siguiente trabajo.
+
+- **Recortar:** solo un tramo del video, escribiendo desde y hasta (1:20 a 3:45). Si no cambia el códec, se corta sin recodificar, al instante y sin pérdida; con **Corte exacto** se recodifica para cortar en el cuadro justo. También sirve en Reducir tamaño y en Extraer audio.
+- **Girar y voltear** (90°, 180°, espejo) y **bajar los cuadros por segundo** (nunca los sube).
+- **Subtítulos de un archivo aparte** (.srt, .vtt, .ass): **como pista** que se enciende en el reproductor o **quemados** en la imagen. La app usa el que se llama igual que el video, o el que elijas. Los .srt con acentos rotos (codificación de Windows) se leen bien, y al recortar los subtítulos siguen a su hora.
+- **Unir varios videos en uno**, en el orden de la lista. Si son del mismo tipo se pegan sin recodificar; si no, todos quedan al tamaño del primero (un video sin sonido entre otros con sonido lleva silencio, para que no se desfase).
+- **Formatos nuevos:** WebM (VP9), **GIF animado** (con su propia paleta de colores, sin bandas) y **WebP animado**, con cuadros por segundo y ancho a elegir. Nunca agrandan el video.
+
+Todo funciona también con la tarjeta gráfica.
+
+### 16.- Audio: editar
+
+Un bloque **Editar el audio** y otro de **Opciones avanzadas**:
+
+- **Recortar** un tramo. Si el formato no cambia, se copia sin recodificar (y la portada y los datos de la canción se quedan).
+- **Quitar silencios:** los del inicio y el final, o también las **pausas largas** de en medio (de más de 1.5 s quedan en medio segundo; las cortas no se tocan, para que no suene cortado).
+- **Partir un audio largo** en varios archivos: cada cierto tiempo (por ejemplo cada 10 minutos) o en cada silencio largo (para audiolibros y grabaciones de clases). Las partes nunca pisan otras que ya estén.
+- **Unir varios audios** en uno, en el orden de la lista; si son iguales, sin recodificar.
+- **Normalizar el volumen** (en avanzadas): mide cada archivo y lo deja al volumen de los podcasts (-16 LUFS) sin distorsionar. Útil para que un lote suene parejo.
+- **Canales** (mono o estéreo) y **frecuencia de muestreo** (en avanzadas).
+
+### 17.- Imágenes: redimensionar, AVIF, JPEG XL y más opciones para quitar el fondo
+
+- **Pestaña Redimensionar:** por lado mayor (con tamaños comunes de un clic: 4K, Full HD, redes, web…), porcentaje, ancho, alto o ancho × alto (ajustar dentro, rellenar y recortar, o estirar). Se reduce con Lanczos **en luz lineal**, lo más nítido que se puede sin IA (los detalles finos no se oscurecen), sin halos en los bordes transparentes, conservando el perfil de color y los datos de la foto, y con la orientación de las fotos de celular ya aplicada. «No ampliar» viene activado; para ampliar con IA, la app recomienda Upscayl (gratis, con .exe para Windows).
+- **AVIF:** la misma calidad que un JPG con cerca de la mitad del peso, y guarda transparencia. Está en Convertir y en Comprimir.
+- **JPEG XL:** calidad muy alta con menos peso que PNG, ideal para archivar. Todavía lo abren pocos programas (la app avisa).
+- **Comprimir:** antes de empezar muestra el peso estimado y, al terminar, el **peso real**. El botón **Comparar antes y después** comprime una imagen de prueba (sin guardar nada) y la enseña junto al original, con una línea que se arrastra.
+- **Quitar fondo:** un segundo modelo, **Fino (pelo y bordes)**, que es el que viene elegido: se descarga la primera vez (224 MB) y tarda más por imagen; el **Rápido** de siempre sigue ahí. El resultado puede quedar **transparente, sobre un color o sobre otra imagen**, **recortado al sujeto**, y en PNG, WEBP o JPG.
+- **Marca de agua** (opciones avanzadas de Convertir, Comprimir y Redimensionar): un texto («© Tu nombre 2026») o un logo, en una esquina, al centro o repetido en mosaico, con la transparencia que elijas. Se mide contra cada foto, así que queda igual de grande a la vista en una foto chica y en una enorme. Las animaciones no se marcan.
+
+### 18.- Descargas: solo un tramo, SponsorBlock y capítulos
+
+- **Solo un tramo:** una casilla junto al enlace para bajar únicamente de 1:20 a 3:45, sin descargar el video entero. Vale para ese enlace y se apaga sola; el archivo lleva el tramo en el nombre. Los subtítulos y la letra incrustados se ajustan a los tiempos del tramo.
+- **Configuración → Opciones avanzadas:**
+  - **SponsorBlock (beta)**, solo YouTube: quita los patrocinios (o también intros y pantallas finales), o solo los deja marcados como capítulos. Usa la base de datos de SponsorBlock, hecha por usuarios: en canales grandes casi todo está marcado; si nadie marcó el video, no se quita nada (y el estado lo dice). Es lo único que consulta un servicio aparte, y solo mientras está encendido.
+  - **Capítulos:** guarda los capítulos del video dentro del archivo, para saltar entre ellos en el reproductor.
+- **Botón «Actualizar yt-dlp»:** se pone verde cuando hay una versión nueva; si ya tienes la última, queda como siempre.
+
+### 19.- Transcripción
+
+- **Modelo turbo** (large-v3-turbo, de OpenAI): casi la precisión de large y varias veces más rápido; se descarga la primera vez que lo eliges (1.6 GB). No traduce al inglés, así que esa casilla se apaga con él.
+- **Vocabulario:** nombres y términos que Whisper suele escribir mal (un apellido, una marca), separados por comas. Se recuerda.
+- **Recuerda el modelo:** Archivos, YouTube → Texto y En Vivo abren cada uno con el último modelo de IA que elegiste ahí.
+- **Subtítulos mejor cortados** (.srt y .vtt): renglones de una o dos líneas parejas (42 letras, o 32 para video vertical), cortados al terminar una frase, en una pausa o en una coma; nunca a media palabra ni en la coma de una fecha.
+- **Salida .lrc:** letra con tiempos, para reproductores de música.
+
+### 20.- Extractor de texto
+
+- **Salida a Word y a Markdown:** con títulos y párrafos (los títulos se reconocen por su tamaño, los párrafos se juntan aunque el escaneo los parta en renglones, y las listas se mantienen). Markdown también se puede unir en un solo archivo.
+- **Elegir páginas** de un PDF (opcional): «1-5, 8».
+- **Capturar pantalla:** eliges una zona de la pantalla y su texto queda copiado. **Pegar imagen** (o Ctrl+V) hace lo mismo con una imagen que tengas copiada, por ejemplo de Win+Shift+S. No se guarda nada en disco.
+
+### 21.- PDF: organizar, marcar, proteger y Office a PDF
+
+- **Organizar:** las páginas en miniatura para arrastrarlas a otro orden, girarlas y quitarlas (se pueden devolver), una por una, varias o por número («2-5, 8»). Se guarda una copia «_organizado.pdf».
+- **Marcar:** números de página (posición, formato como «Página 3 de 10», empezar en otro número, sin número en la portada, solo en algunas páginas) y **marca de agua** de texto o de imagen, transparente y en diagonal u horizontal. Quedan derechos aunque la hoja esté girada.
+- **Proteger:** ponerle contraseña a un PDF (cifrado AES-256, eligiendo si se puede imprimir o copiar el texto) o quitársela sabiendo la clave.
+- **Word, Excel o PowerPoint a PDF** (en Convertir): con el Microsoft Office de la PC, igual que si lo imprimieras desde su programa; si no hay Office, con LibreOffice.
+
+### 22.- Apagar o suspender al terminar
+
+En **Actividad**, la opción **Al terminar todo** apaga o suspende la PC cuando acaba lo que está trabajando, con un minuto para cancelar. Vale una vez: no se queda puesta para la próxima.
+
+---
+
+## 🛠️ Mejoras
+
+### 1.- Arranque y memoria
+
+Hasta la 3.1, antes de ver la ventana se cargaban librerías que solo usan algunos módulos (python-docx, openpyxl, OpenCV, PyMuPDF, faster-whisper, yt-dlp…). Ahora cada una se carga cuando su módulo la necesita, y nada se prepara por adelantado.
+
+| Medido con el mismo medidor, desde el código | 3.1 | 4.0 |
+|---|---|---|
+| Cambios de primer plano al abrir | 13 | 2 (splash y ventana) |
+| Ventanas que aparecen y desaparecen solas | 6 | 0 |
+| Veces que el cuadro de archivos pierde el primer plano | 6 | 0 |
+| Se ve el splash | 2.3 s | 1.2 s |
+| Se ve la ventana principal | 3.7–4.2 s | 2.0 s |
+| RAM en reposo | 470–520 MB | 145 MB |
+| Objetos de ventana tras visitar todos los módulos | 1,933 | 71 |
+
+En el `.exe` de la 4.0 la ventana principal aparece en 1.5 s, con unos 150 MB de RAM. El programa instalado ocupa unos 80 MB menos que la 3.1, aunque ahora incluye Qt.
+
+### 2.- Procesos más ligeros
+
+El motor de OCR y spotDL ya no cargan la interfaz: cada uno arranca solo con lo suyo. Quitar fondo ya no necesita numba ni llvmlite, que ocupaban 115 MB y no se usaban: el resultado es idéntico y carga más rápido.
+
+### 3.- Listas más rápidas
+
+Descargas, Renombrador y Metadatos usan las listas nativas de Qt en lugar de una fila hecha a mano por cada elemento, así que una lista larga ya no pesa.
+
+### 4.- Menús en español
+
+El menú de clic derecho de los campos de texto ahora sale en español.
+
+### 5.- Carpetas grandes sin congelar la ventana
+
+Al agregar o soltar una carpeta, sus archivos se buscan en segundo plano, y una lista con miles de archivos ya no se vuelve lenta. Si la carpeta es enorme se toman los primeros 5,000 archivos y la app lo avisa. Metadatos también lee y analiza en segundo plano.
+
+### 6.- Cierre más limpio
+
+Al cerrar con trabajo en curso, la app espera un momento a que cada trabajo borre lo que dejó a medias, en lugar de dejar un archivo incompleto. Ghostscript (comprimir PDF) ya no se queda corriendo solo después de cerrar.
+
+### 7.- Librerías y herramientas al día
+
+- **FFmpeg 9.0.2 → 9.1** y **Ghostscript 10.08.0 → 10.08.1**.
+- **PySide6 6.12.1**, **CTranslate2 4.9.4** (Whisper), **ONNX Runtime 1.32.0**, **RapidOCR 3.10.1**, **rembg 2.0.93**, **curl_cffi 0.17.1** y **yt-dlp 2026.12.12**.
+- **PyMuPDF 2.3** y **pypdf 7.4.2**: de PDF a Word, más fórmulas entran como en el original. También **huggingface_hub 2.8.0** (descarga de los modelos) y **cryptography 51.0.1**.
+- Parches de seguridad en **filelock 4.7.0**, **soupsieve 4.1.6** y **dnspython 2.9.2**, y **PyAV 18.1.1**, que corrige un cierre inesperado al leer audio.
+- **Términos (EULA) y avisos de terceros** al día con la 4.0: nombran los dos modelos de Quitar fondo (BiRefNet y u2net), SponsorBlock y la búsqueda de letras, y corrigen la licencia de u2net, que es Apache 2.0.
+
+---
+
+## 🐛 Correcciones de Errores
+
+### 1.- Parpadeos al abrir y con el cuadro de archivos
+
+Ya descritos arriba: la app ya no muestra ni oculta ventanas por su cuenta.
+
+### 2.- Metadata Lab
+
+- **Si falla el guardado**, el editor sigue abierto y no pierdes lo escrito. Antes volvía a la lista y se perdía.
+- **Agregar archivos o cambiar el orden mientras editas** ya no cierra el editor. Antes se cerraba y se perdían los cambios.
+- **El mismo archivo repetido al agregarlo** entra una sola vez. Antes entraba dos veces.
+
+### 3.- Spotify decía que se había descargado algo que no bajó
+
+spotDL cuenta como terminadas las canciones que fallaron, y la app mostraba "1/1 descargadas" sin archivo. Ahora cuenta lo que realmente quedó en disco, y las que ya existían no se marcan como "sin coincidencia".
+
+### 4.- Transcripción en vivo se quedaba en el primer idioma
+
+En Automático, el idioma se fijaba con la primera frase: si empezabas en inglés y seguías en español, todo salía en inglés. Ahora se detecta en cada fragmento y cambia contigo; un fragmento dudoso (ruido, una palabra suelta) se queda con el idioma que venía. Además los silencios ya no se transcriben, así que no aparecen frases inventadas cuando nadie habla. Probado con voz en inglés y en español: cambió de idioma las cuatro veces.
+
+### 5.- "Incluir Metadatos" se movía en Descargas
+
+Al cambiar entre Video y Audio la casilla brincaba de lugar. Ahora queda fija a la derecha.
+
+### 6.- Renombrador: un renombrado interrumpido ya no deja nombres temporales
+
+El renombrado pasa cada archivo por un nombre temporal. Si la app se cerraba o se iba la luz justo en ese momento, los archivos se quedaban con ese nombre. Ahora la app espera a que el renombrado termine antes de cerrarse y, si aun así se corta (un apagón), al volver a abrirla cada archivo recupera su nombre original y te avisa.
+
+### 7.- Soltar archivos desde Inicio
+
+Al soltar archivos de varios tipos y elegir un módulo, entraban todos, también los que ese módulo no admite (un PDF en la lista de Videos). Ahora solo entra lo que el módulo admite y la app dice cuántos dejó fuera.
+
+### 8.- Descargas: texto que no es un enlace
+
+Pegar un texto cualquiera creaba una descarga que fallaba después. Ahora la app avisa que eso no es un enlace. `youtube.com/…` sin `https://` sigue funcionando.
+
+### 9.- Comprimir un PDF con contraseña entregaba una hoja en blanco
+
+Con un PDF que pide contraseña para abrirse, Ghostscript no avisaba: devolvía una sola hoja vacía y la app lo mostraba como «Reducción del 99 %». Ahora la app revisa el PDF antes, dice que tiene contraseña y, en cualquier caso, comprueba que el resultado tenga las mismas páginas que el original antes de darlo por bueno.
+
+### 10.- PDF con contraseña o dañado: avisos que se entienden
+
+Unir, dividir o convertir un PDF con contraseña o dañado mostraba el error técnico en inglés. Ahora dice cuál archivo es y qué le pasa, y para los dañados sugiere la pestaña Reparar.
+
+### 11.- Cierre inesperado al leer varios PDF a la vez
+
+La lista lee en segundo plano las páginas de cada PDF que agregas; si en ese momento un trabajo abría otro PDF, la app podía cerrarse de golpe (la librería de PDF no admite dos lecturas a la vez). Ahora esas lecturas se turnan, y la limpieza de memoria de Python se hace siempre desde la ventana, nunca desde un trabajo en segundo plano (desde ahí también podía cerrar la app).
+
+### 12.- Consolas negras al usar el Extractor de texto
+
+Al cargar PaddleOCR se abría por un instante una consola negra: el motor corre en un proceso aparte que no tenía la protección que oculta esas ventanas. Ahora ningún programa interno de la app, en ningún proceso, abre una consola.
+
+### 13.- PDF: dividir y unir en A4 sin perder nada
+
+- **Dividir:** si el PDF tenía enlaces entre sus páginas (un índice, por ejemplo), cada parte llevaba escondidas las demás páginas: pesaba de más y se podían recuperar. Ahora lleva solo las suyas.
+- **Dividir:** lo escrito en un formulario no se veía al abrir el resultado en Chrome o Edge.
+- **Unir con «Forzar A4»:** se perdían los formularios llenos, las notas y los enlaces, y las páginas giradas podían salir cortadas. Ahora todo se acomoda junto con la hoja.
+
+### 14.- Datos que no se guardaban y nombres pegados
+
+- **Metadatos:** en los videos MOV, la Descripción decía que se había guardado, pero no quedaba.
+- **Renombrador:** pegar un nombre con un tabulador o un salto de línea (al copiar de Excel, por ejemplo) daba un error de Windows. Ahora queda un espacio.
+
+---
+
+## ⚙️ Cambios Internos
+
+- **Un paquete en lugar de un solo archivo:** `Deus_machina_tools.py` queda como lanzador y el programa pasa a `deus_machina/`, con `nucleo/` y `servicios/` (nunca importan Qt, se prueban sin abrir ventanas) y `ui/` (ventana, páginas, diálogos, widgets y temas).
+- **Pruebas automáticas:** `tests/`, con pytest y pytest-qt (más de 1,100 pruebas), comparando contra lo que producía la 3.1; incluyen la escala en cada resolución, los temas claros y oscuros y soltar en cualquier parte.
+- **Señales en lugar de sondeos:** los hilos avisan a la interfaz con señales (`ui/puente.py`); desaparece la cola que se revisaba cada 30 ms.
+- **Librerías bajo demanda:** `nucleo/carga.py`, sustitutos que importan la librería la primera vez que se usa y esperan si otro hilo la está cargando.
+- **Salida limpia:** `nucleo/procesos.py::salir_ya` termina el proceso con `TerminateProcess`, porque `os._exit` con ventanas de Qt creadas provocaba una violación de acceso.
+- **Carpetas:** `apoyo/` (scripts de compilación y diagnóstico), `textos/` (requirements, constraints y listas) y `bats/`. Nada de eso entra al ejecutable; lo generado queda en `build/`.
+- **Compilación:** `apoyo/build_pyinstaller.py` excluye Tk, incluye todos los módulos de `deus_machina` y quita de Qt lo que la app no usa (OpenGL por software, red, otras plataformas y las traducciones que no sean la española). La versión se escribe en `deus_machina/__init__.py`.
+- **Dependencias:** entran **PySide6-Essentials 6.12** (LGPLv3) y **Lucide** (ISC); salen **customtkinter**, **tkinterdnd2** y **darkdetect**. El ejecutable tampoco lleva **numba** ni **llvmlite**. `textos/requirements-dev.txt` trae lo necesario para las pruebas.
+- **Escala:** `ui/tema/escala.py` calcula cuánto crece la interfaz según la ventana; cada pieza de `ui/widgets/base.py` recuerda cómo se pidió (letra, alto, icono, color) y se vuelve a aplicar al cambiar la escala o el tema, sin rearmar las pantallas. `legible()` oscurece los colores de los módulos en los temas claros hasta que se leen.
+- **Archivos:** `ui/widgets/agregar.py` (botones, carpetas y pantalla vacía) reemplaza a la zona de arrastre, y `ui/widgets/panel_opciones.py` es el panel de opciones de todos los módulos.
+
+---
+---
+
+# 🇺🇸 ENGLISH
+
+---
+
+## 📋 User Summary
+
+4.0 is the **no-flicker, new-interface** release. Up to 3.1, windows appeared and disappeared for quite a while when the app opened, and the file picker dropped behind several times. The app was preparing six windows in advance by showing and hiding them, and each one took the foreground away from whatever you were using. That is gone.
+
+The interface moved from CustomTkinter to **PySide6 (Qt)**. It looks more modern but keeps what you know: the 8 themes, each module's color, the Tools Menu, the same options, the same output names and your settings. There are also **11 new themes, light and dark**, and the interface **grows with the window**: it looks right maximized and on 1080p, 1440p or 4K, at 100, 125 or 150 % Windows scaling. Under the hood, the program is no longer a single 25,000-line file: it is organized in folders, with automated tests.
+
+Nothing is lost when updating: settings, downloaded models and the Renamer history stay where they are.
+
+---
+
+## 🚀 New Features
+
+### 1.- New interface
+
+- **An always-visible sidebar**, showing each module's running work, instead of going back and forth with "← Menu". The logo at the top is larger.
+- **A resizable window**, with a two-column layout that makes use of the width and a fixed bottom bar with the progress and the action.
+- **Each screen has a band in its module's color at the top**, and the options sit in a panel on the right: when the window is short, the panel scrolls instead of being cut off.
+- **Themes tint the whole interface**, not just the background. The theme is now chosen in **Settings**.
+- **New icons** (Lucide) instead of emojis, and a single text typeface (Arial, Roboto and JetBrains used to be mixed). JetBrains Mono stays in titles and main buttons.
+- **Non-blocking notices:** most messages appear at the bottom right and go away by themselves.
+- The Windows title bar takes the theme's color, keeping docking and resizing.
+
+### 2.- Drop files anywhere
+
+You can drop files, **or a whole folder**, anywhere on the window. If they belong to the open module, they go there; if not, the app asks where they go. While you drag, the window takes on **the color and icon of the module** that will receive them.
+
+That is why the "Drag here" boxes are gone: every list has its **Add files** and **Add folder** buttons and, while it is empty, a screen that explains what to do (clicking it also opens the file picker).
+
+### 3.- 19 themes, light and dark
+
+The original 8 are joined by **4 dark** themes (Abyssal Tide, Mocha Forge, Storm Slate and Velvet Dusk) and **7 light** ones (Marble Dawn, Arctic Frost, Sakura Mist, Sage Paper, Lavender Haze, Peach Ember and Lagoon Breeze). In the light themes, each module's colors are darkened just enough to stay readable. Each module's header uses its pure color with white lettering, so it does not get lost against the theme's background. The original themes have slightly adjusted backgrounds so text contrasts better, and switching themes applies right away, without closing anything.
+
+### 4.- Looks right on any screen
+
+When maximized or on a large monitor, text and controls **grow a little** (up to 30 % on 1440p and 65 % on 4K at 100 %) instead of looking small in the middle of empty space. At **1080p and 150 %** the window now fits completely: it used to ask for more height than the screen leaves. Icons and the logo are drawn at the screen's real resolution, so they do not look blurry at 125 or 150 %.
+
+### 5.- A clearer Renamer
+
+The list shows each file in columns, **current name → new name**, with its number and an icon for its type; repeated names are marked in red. The rules move to a panel on the right, grouped in blocks (Name, Extra information, Numbering and Style), and each row can be removed with its X.
+
+### 6.- Metadata: save as a copy
+
+When editing metadata there is a **Save as a copy** checkbox, on by default: changes go to an "_editado" copy and your original file stays untouched. Turn it off to write over the original, as before (video always creates a copy). The choice is remembered.
+
+### 7.- Many links at once
+
+**YouTube Downloader** and **YouTube → Text** have a **Many links** button that opens a window to paste many links, one per line. The window counts how many are valid and ignores lines that are not links or are repeated. When you accept, all of them are processed on their own with the settings you have chosen: in Downloads they join the queue (up to 3 at a time) and in YouTube → Text they are transcribed one after another with the model loaded only once. If one fails, the next one continues, and at the end you are told which ones could not be done.
+
+### 8.- The whole batch in a single file
+
+The **Text Extractor** has a **Join everything into one .txt** checkbox, and **Transcription** (Files and YouTube → Text) has **Join everything into one file**. With it, everything in a batch ends up in a single file, one after another and with each one's name, instead of one file each. It works with the chosen format: in .txt each part has its title; in .srt and .vtt the times continue from one file to the next, as if the audios played back to back, and the .vtt marks where each one starts. Each result is written as soon as it finishes, so if you stop the batch, what was already done stays. The checkbox is remembered.
+
+**You choose the order:** the lists in the Text Extractor and Transcription can now be sorted. Drag a row, use the arrows, or the **Sort** button (by name A → Z or Z → A counting numbers the way a person does —"ch 2" before "ch 10"—, by date, or reverse). The single file follows that order; in YouTube → Text, the order in which you paste the links.
+
+### 9.- Searchable PDF
+
+The **Text Extractor** has a second output: **Searchable PDF**. It adds an invisible text layer to a scanned PDF (or an image) so you can **search, select and copy**, and saves it as "_buscable.pdf". The page looks exactly the same: nothing is redrawn or recompressed, the text is just placed on top.
+
+- **Each word sits on its own.** Text is placed word by word and stretched horizontally until it measures the same as the word in the image, so the typeface of the scan does not matter. Measured with test scans: under 1 point of deviation on average.
+- **Works with difficult pages:** rotated (the way scanners leave them), cropped, skewed by a couple of degrees, or sideways. If the page is on its side, it is read upright and the text goes back to its place.
+- **Selects smoothly:** when you drag the mouse, the selection follows reading order, line by line, without jumping to other parts of the page. Each box, column or paragraph is covered completely before moving to the next, and tables ("Folio: 419773") are read by rows, left to right. Tested with PDFium, the Edge and Chrome engine, on posters, infographics and scans with two overlapping sheets.
+- **Words come out separated when copied,** including one-letter words ("a", "y"), in any language: the layer uses a glyph-less font (the Tesseract and OCRmyPDF technique) with a real space between words.
+- **No garbage on photos:** what the engine reads with low confidence (letters from logos and photos) is not added.
+- **Only where needed:** pages that already have text are left alone. When it finishes, the app reopens the result and checks that every word landed where it should; if a page does not match, it says so.
+
+### 10.- PDF: more tools
+
+- **Merge:** you can **name** the merged PDF, and the **bookmarks** (outline) of each file are **kept**, with a new one for each merged file.
+- **Split:** besides extracting pages into one PDF, it can now produce **one PDF per range**, **one every N pages** or **one per page**.
+- **PDF to images:** choose the **resolution** (72, 144, 200 or 300 DPI) and **which pages**. And a new option, **Embedded ones**, extracts the photos and illustrations stored inside the PDF, in their original quality and without recompressing them.
+- **PDF to Word:** creates an editable .docx with the text, its basic formatting (bold, italics, sizes, colors, alignment), simple tables and images, in reading order. It is not a copy of the layout. If the PDF is a scan, make it searchable first.
+- **Grayscale** in Compress: turns the whole PDF to gray ("_gris.pdf").
+- **Repair** (new tab): tries to recover damaged PDFs or ones that will not open and saves a "_reparado.pdf" copy. If nothing can be rescued, it says so instead of handing over a blank page.
+
+### 11.- Activity
+
+A page with everything the app is doing, across all modules, with its progress and a button to stop it, plus what **finished recently**, with a button to open the folder. The sidebar shows the count.
+
+### 12.- Settings
+
+Brings together the theme, graphics card details, updates, download settings and the app's data and log folders. Each section has its own gradient and icon so you can spot it at a glance (Downloads in red, the graphics card with its drawing, the data with a box) and, in a wide window, they sit in two columns.
+
+### 13.- Windows notification
+
+When a job longer than 30 seconds finishes while the app is in the background, Windows lets you know.
+
+### 14.- Keyboard shortcuts
+
+**Ctrl+1 to Ctrl+9** open each module in the same order as the sidebar (the Tools Menu follows that order and shows each shortcut), **Ctrl+0** or **Esc** go back to Home and **Ctrl+O** opens the file picker.
+
+### 15.- Video: advanced options
+
+Each tab has an **Advanced options** block that opens and closes. Closed, it stays out of the way but tells you how many options you changed ("2 active"), so the next job holds no surprises.
+
+- **Trim:** just a section of the video, typing from and to (1:20 to 3:45). If the codec does not change, it is cut without re-encoding, instantly and losslessly; with **Exact cut** it re-encodes to cut on the exact frame. It also works in Reduce size and Extract audio.
+- **Rotate and flip** (90°, 180°, mirror) and **lower the frame rate** (it never raises it).
+- **Subtitles from a separate file** (.srt, .vtt, .ass): **as a track** you switch on in the player or **burned** into the picture. The app uses the one named like the video, or the one you choose. .srt files with broken accents (Windows encoding) are read correctly, and when trimming, subtitles stay in sync.
+- **Join several videos into one**, in list order. If they are the same kind they are joined without re-encoding; otherwise all take the size of the first (a silent video between others with sound gets silence, so audio never drifts).
+- **New formats:** WebM (VP9), **animated GIF** (with its own color palette, no banding) and **animated WebP**, with frame rate and width to choose. They never enlarge the video.
+
+Everything also works with the graphics card.
+
+### 16.- Audio: editing
+
+An **Edit the audio** block and an **Advanced options** block:
+
+- **Trim** a section. If the format does not change, it is copied without re-encoding (cover art and song details stay).
+- **Remove silence:** at the start and end, or also **long pauses** in the middle (pauses over 1.5 s become half a second; short ones are left alone, so it doesn't sound choppy).
+- **Split a long audio** into several files: every so often (for example every 10 minutes) or at each long silence (for audiobooks and recorded classes). Parts never overwrite existing ones.
+- **Join several audios** into one, in list order; without re-encoding when they match.
+- **Normalize volume** (advanced): measures each file and brings it to podcast loudness (-16 LUFS) without distortion. Handy to make a batch sound even.
+- **Channels** (mono or stereo) and **sample rate** (advanced).
+
+### 17.- Images: resize, AVIF, JPEG XL and more background-removal options
+
+- **Resize tab:** by longest side (with one-click common sizes: 4K, Full HD, social, web…), percentage, width, height or width × height (fit inside, fill and crop, or stretch). Downscaling uses Lanczos **in linear light**, the sharpest possible without AI (fine detail does not darken), with no halos on transparent edges, keeping the color profile and photo data, and with phone-photo orientation already applied. "Don't enlarge" is on by default; to upscale with AI the app recommends Upscayl (free, with a Windows .exe).
+- **AVIF:** the same quality as a JPG at about half the size, and it keeps transparency. Available in Convert and Compress.
+- **JPEG XL:** very high quality at a smaller size than PNG, ideal for archiving. Few programs open it yet (the app says so).
+- **Compress:** shows the estimated size before starting and the **real size** when done. The **Compare before and after** button compresses a test image (saving nothing) and shows it next to the original, with a draggable line.
+- **Remove background:** a second model, **Fine (hair and edges)**, now the default: downloaded the first time (224 MB) and slower per image; the usual **Fast** one is still there. The result can be **transparent, on a color or on another image**, **cropped to the subject**, and saved as PNG, WEBP or JPG.
+- **Watermark** (advanced options of Convert, Compress and Resize): a text ("© Your name 2026") or a logo, in a corner, centered or tiled, with the transparency you choose. It is sized against each photo, so it looks the same size on a small photo and on a huge one. Animations are not watermarked.
+
+### 18.- Downloads: just a section, SponsorBlock and chapters
+
+- **Just a section:** a checkbox next to the link to download only 1:20 to 3:45, without downloading the whole video. It applies to that link and switches itself off; the file name includes the section. Embedded subtitles and lyrics are adjusted to the section's times.
+- **Settings → Advanced options:**
+  - **SponsorBlock (beta)**, YouTube only: removes sponsors (or also intros and end screens), or just marks them as chapters. It uses the user-made SponsorBlock database: on big channels almost everything is marked; if nobody marked the video, nothing is removed (and the status says so). It is the only thing that contacts a separate service, and only while enabled.
+  - **Chapters:** keeps the video's chapters inside the file, to jump between them in the player.
+- **"Actualizar yt-dlp" button:** it turns green when there is a new version; if you already have the latest one, it stays as usual.
+
+### 19.- Transcription
+
+- **Turbo model** (large-v3-turbo, by OpenAI): nearly large's accuracy and several times faster; downloaded the first time you choose it (1.6 GB). It does not translate to English, so that checkbox switches off with it.
+- **Vocabulary:** names and terms Whisper tends to misspell (a surname, a brand), separated by commas. It is remembered.
+- **Remembers the model:** Files, YouTube → Text and Live each open with the last AI model you chose there.
+- **Better-split subtitles** (.srt and .vtt): one or two balanced lines (42 characters, or 32 for vertical video), split at the end of a sentence, at a pause or at a comma; never mid-word or at the comma of a date.
+- **.lrc output:** timed lyrics, for music players.
+
+### 20.- Text Extractor
+
+- **Word and Markdown output:** with headings and paragraphs (headings are recognized by size, paragraphs are joined even when the scan splits them into lines, and lists are kept). Markdown can also be joined into a single file.
+- **Choose PDF pages** (optional): "1-5, 8".
+- **Capture screen:** pick an area of the screen and its text is copied. **Paste image** (or Ctrl+V) does the same with an image you copied, for example with Win+Shift+S. Nothing is saved to disk.
+
+### 21.- PDF: organize, stamp, protect and Office to PDF
+
+- **Organize:** page thumbnails to drag into another order, rotate and remove (they can be brought back), one by one, several at once or by number ("2-5, 8"). A copy "_organizado.pdf" is saved.
+- **Stamp:** page numbers (position, format such as "Página 3 de 10", start at another number, no number on the cover, only on some pages) and a text or image **watermark**, transparent, diagonal or horizontal. They stay upright even on rotated pages.
+- **Protect:** add a password to a PDF (AES-256 encryption, choosing whether printing or copying text is allowed) or remove it if you know the password.
+- **Word, Excel or PowerPoint to PDF** (in Convert): with the PC's Microsoft Office, just as if you printed from its program; without Office, with LibreOffice.
+
+### 22.- Shut down or sleep when done
+
+In **Activity**, the **When everything finishes** option shuts down or puts the PC to sleep once the running work is done, with one minute to cancel. It applies once: it does not stay set for next time.
+
+---
+
+## 🛠️ Improvements
+
+### 1.- Startup and memory
+
+Up to 3.1, libraries that only some modules use (python-docx, openpyxl, OpenCV, PyMuPDF, faster-whisper, yt-dlp…) were loaded before the window appeared. Now each one loads when its module needs it, and nothing is prepared in advance.
+
+| Measured with the same tool, from the source code | 3.1 | 4.0 |
+|---|---|---|
+| Foreground changes when opening | 13 | 2 (splash and window) |
+| Windows that appear and disappear by themselves | 6 | 0 |
+| Times the file picker loses the foreground | 6 | 0 |
+| Splash visible | 2.3 s | 1.2 s |
+| Main window visible | 3.7–4.2 s | 2.0 s |
+| Idle RAM | 470–520 MB | 145 MB |
+| Window objects after visiting every module | 1,933 | 71 |
+
+In the 4.0 `.exe` the main window appears in 1.5 s, using about 150 MB of RAM. The installed program takes about 80 MB less than 3.1, even though it now includes Qt.
+
+### 2.- Lighter processes
+
+The OCR engine and spotDL no longer load the interface: each one starts with only what it needs. Background removal no longer needs numba or llvmlite, which took 115 MB and went unused: the result is identical and it loads faster.
+
+### 3.- Faster lists
+
+Downloads, Renamer and Metadata use Qt's native lists instead of a handmade row for each item, so long lists are no longer heavy.
+
+### 4.- Menus in Spanish
+
+The right-click menu of text fields now appears in Spanish.
+
+### 5.- Large folders without freezing the window
+
+When you add or drop a folder, its files are found in the background, and a list with thousands of files no longer gets slow. If the folder is huge, the first 5,000 files are taken and the app says so. Metadata also reads and analyzes in the background.
+
+### 6.- Cleaner exit
+
+When closing with work in progress, the app waits a moment for each job to delete what it left half-done, instead of leaving an incomplete file. Ghostscript (PDF compression) no longer keeps running on its own after closing.
+
+### 7.- Libraries and tools up to date
+
+- **FFmpeg 9.0.2 → 9.1** and **Ghostscript 10.08.0 → 10.08.1**.
+- **PySide6 6.12.1**, **CTranslate2 4.9.4** (Whisper), **ONNX Runtime 1.32.0**, **RapidOCR 3.10.1**, **rembg 2.0.93**, **curl_cffi 0.17.1** and **yt-dlp 2026.12.12**.
+- **PyMuPDF 2.3** and **pypdf 7.4.2**: from PDF to Word, more formulas come out as in the original. Also **huggingface_hub 2.8.0** (model downloads) and **cryptography 51.0.1**.
+- Security patches in **filelock 4.7.0**, **soupsieve 4.1.6** and **dnspython 2.9.2**, plus **PyAV 18.1.1**, which fixes a crash when reading audio.
+- **Terms (EULA) and third-party notices** brought up to date with 4.0: they name both background-removal models (BiRefNet and u2net), SponsorBlock and the lyrics lookup, and correct the u2net license, which is Apache 2.0.
+
+---
+
+## 🐛 Bug Fixes
+
+### 1.- Flicker when opening and with the file picker
+
+Described above: the app no longer shows or hides windows on its own.
+
+### 2.- Metadata Lab
+
+- **If saving fails**, the editor stays open and what you typed is kept. It used to go back to the list and lose it.
+- **Adding files or reordering while editing** no longer closes the editor. It used to close and lose your changes.
+- **The same file repeated when adding** goes in only once. It used to go in twice.
+
+### 3.- Spotify reported downloads that never happened
+
+spotDL counts failed songs as finished, and the app showed "1/1 downloaded" with no file. It now counts what actually ended up on disk, and songs that already existed are not marked as "no match".
+
+### 4.- Live transcription stuck to the first language
+
+In Automatic mode, the language was fixed with the first sentence: if you started in English and went on in Spanish, everything came out in English. It is now detected in every chunk and follows you; an uncertain chunk (noise, a single word) keeps the language it had. Silences are no longer transcribed either, so made-up sentences do not appear when nobody is talking. Tested with English and Spanish speech: it switched language all four times.
+
+### 5.- "Include Metadata" moved around in Downloads
+
+Switching between Video and Audio made the checkbox jump. It now stays fixed on the right.
+
+### 6.- Renamer: an interrupted rename no longer leaves temporary names
+
+Renaming passes each file through a temporary name. If the app was closed or the power went out at that exact moment, the files kept that name. The app now waits for the rename to finish before closing and, if it is cut anyway (a power outage), each file gets its original name back the next time the app opens, and you are told.
+
+### 7.- Dropping files from Home
+
+When dropping files of several types and choosing a module, all of them went in, including ones that module does not accept (a PDF in the Videos list). Now only what the module accepts goes in, and the app says how many were left out.
+
+### 8.- Downloads: text that is not a link
+
+Pasting any text created a download that failed later. The app now says it is not a link. `youtube.com/…` without `https://` still works.
+
+### 9.- Compressing a password-protected PDF produced a blank page
+
+With a PDF that needs a password to open, Ghostscript gave no warning: it returned a single empty page and the app showed it as "99% reduction". The app now checks the PDF first, says it is password-protected and, in every case, verifies that the result has the same pages as the original before accepting it.
+
+### 10.- Password-protected or damaged PDF: messages you can understand
+
+Merging, splitting or converting a password-protected or damaged PDF showed the technical error in English. It now says which file it is and what is wrong, and for damaged ones it suggests the Repair tab.
+
+### 11.- Unexpected exit when reading several PDFs at once
+
+The list reads the pages of each PDF you add in the background; if a job opened another PDF at that moment, the app could close abruptly (the PDF library does not allow two reads at once). Those reads now take turns, and Python's memory cleanup always runs from the window, never from a background job (from there it could also close the app).
+
+### 12.- Black consoles when using the Text Extractor
+
+When PaddleOCR loaded, a black console opened for an instant: the engine runs in a separate process that lacked the protection that hides those windows. Now no internal program of the app, in any process, opens a console.
+
+### 13.- PDF: splitting and joining as A4 without losing anything
+
+- **Split:** if the PDF had links between its pages (an index, for example), each part secretly carried all the other pages: it weighed more and they could be recovered. Now it only has its own.
+- **Split:** text typed in a form was not visible when opening the result in Chrome or Edge.
+- **Join with "Force A4":** filled forms, notes and links were lost, and rotated pages could come out cropped. Now everything moves along with the page.
+
+### 14.- Data that was not saved and pasted names
+
+- **Metadata:** in MOV videos, Description was reported as saved but it was not.
+- **Renamer:** pasting a name with a tab or a line break (copied from Excel, for example) gave a Windows error. Now it becomes a space.
+
+---
+
+## ⚙️ Internal Changes
+
+- **A package instead of a single file:** `Deus_machina_tools.py` stays as the launcher and the program moves to `deus_machina/`, with `nucleo/` and `servicios/` (they never import Qt and are tested without opening windows) and `ui/` (window, pages, dialogs, widgets and themes).
+- **Automated tests:** `tests/`, with pytest and pytest-qt (over 1,100 tests), comparing against what 3.1 produced; they cover scaling at every resolution, light and dark themes and dropping anywhere.
+- **Signals instead of polling:** threads notify the interface with signals (`ui/puente.py`); the queue checked every 30 ms is gone.
+- **On-demand libraries:** `nucleo/carga.py`, stand-ins that import the library the first time it is used and wait if another thread is loading it.
+- **Clean exit:** `nucleo/procesos.py::salir_ya` ends the process with `TerminateProcess`, because `os._exit` with Qt windows created caused an access violation.
+- **Folders:** `apoyo/` (build and diagnostic scripts), `textos/` (requirements, constraints and lists) and `bats/`. None of that goes into the executable; generated files stay in `build/`.
+- **Build:** `apoyo/build_pyinstaller.py` excludes Tk, includes every `deus_machina` module and removes what the app does not use from Qt (software OpenGL, networking, other platforms and translations other than Spanish). The version is written in `deus_machina/__init__.py`.
+- **Dependencies:** **PySide6-Essentials 6.12** (LGPLv3) and **Lucide** (ISC) come in; **customtkinter**, **tkinterdnd2** and **darkdetect** go out. The executable no longer carries **numba** or **llvmlite** either. `textos/requirements-dev.txt` has what the tests need.
+- **Scale:** `ui/tema/escala.py` works out how much the interface grows for the window size; each piece in `ui/widgets/base.py` remembers how it was requested (font, height, icon, color) and is re-applied when the scale or the theme changes, without rebuilding the screens. `legible()` darkens module colors in light themes until they are readable.
+- **Files:** `ui/widgets/agregar.py` (buttons, folders and the empty screen) replaces the drop zone, and `ui/widgets/panel_opciones.py` is the options panel of every module.
+
+---
+---
+
 # —— Novedades v3.1 ——
 
 ---

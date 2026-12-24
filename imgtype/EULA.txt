@@ -1,11 +1,11 @@
 TÉRMINOS DE LICENCIA Y USO
 
 SOFTWARE: DEUS MACHINA | TOOLS (y todas sus versiones y actualizaciones futuras)
-VERSIÓN: 3.1
+VERSIÓN: 4.0
 AUTOR: Kevin González (DoMiNaTh0R)
 LICENCIA: GNU Affero General Public License, versión 3 (AGPL-3.0) o posterior
 CÓDIGO FUENTE: https://github.com/DoMiNaTh0R/DEUS-MACHINA-TOOLS
-FECHA DE ENTRADA EN VIGOR: 19 de septiembre de 2026
+FECHA DE ENTRADA EN VIGOR: 23 de diciembre de 2026
 
 Este documento resume, en lenguaje claro, tus derechos y obligaciones al usar
 este software. El texto legal que rige es la GNU Affero General Public License
@@ -146,14 +146,20 @@ Según el módulo que uses, el software utiliza:
   ejecuta en un PROCESO INDEPENDIENTE.
 - faster-whisper y CTranslate2 (MIT), con los modelos Whisper de OpenAI (MIT),
   para la transcripción.
-- rembg y el modelo u2net (MIT) para la eliminación de fondos.
-- yt-dlp (Unlicense), spotDL (MIT) y Deno (MIT) para la descarga de contenido;
-  se ejecutan como procesos externos.
+- rembg (MIT) para la eliminación de fondos, con los modelos BiRefNet (MIT) y
+  u2net (Apache 2.0).
+- yt-dlp (Unlicense), spotDL (MIT) y Deno (MIT) para la descarga de contenido.
+  yt-dlp se usa como librería dentro del programa; spotDL y Deno se ejecutan
+  como procesos externos.
+- SponsorBlock (opcional y apagado de fábrica) para localizar los patrocinios
+  de los videos de YouTube. Usa datos de SponsorBlock bajo licencia
+  CC BY-NC-SA 4.0, que solo permite el uso no comercial de esos datos:
+  https://sponsor.ajay.app/
 
-Algunos de estos componentes (modelos de Whisper, modelo u2net, Deno y spotDL)
-NO se incluyen en el instalador: el software los descarga automáticamente de
-sus repositorios oficiales la primera vez que se necesitan y quedan almacenados
-en el equipo del Usuario.
+Algunos de estos componentes (modelos de Whisper, modelos BiRefNet y u2net, y
+Deno) NO se incluyen en el instalador: el software los descarga automáticamente
+de sus repositorios oficiales la primera vez que se necesitan y quedan
+almacenados en el equipo del Usuario.
 
 3.5 Librerías de Python y otros componentes
 Los avisos de copyright y los textos completos de licencia de todos los
@@ -169,13 +175,17 @@ ni almacena datos personales ni de uso.
 
 4.2 Existen excepciones funcionales en las que se realiza una conexión:
 (a) Descarga de componentes: si usas una función cuyo componente no está
-    presente localmente (modelos de Whisper, modelo u2net, Deno o spotDL), el
-    software se conecta a repositorios públicos oficiales (Hugging Face, GitHub
-    o PyPI) únicamente para descargarlo a tu equipo. Las actualizaciones de
+    presente localmente (modelos de Whisper, modelos BiRefNet o u2net, o Deno),
+    el software se conecta a repositorios públicos oficiales (Hugging Face o
+    GitHub) únicamente para descargarlo a tu equipo. Las actualizaciones de
     yt-dlp se descargan de PyPI y se verifican con su firma SHA-256 antes de
     instalarse.
 (b) Funciones de red explícitas: la descarga de contenido multimedia requiere
-    conexión activa mientras se usa.
+    conexión activa mientras se usa. Si pides la letra de una canción, se busca
+    en LRCLIB, YouTube Music y otros proveedores con los datos de la canción
+    (título, artista, álbum y duración). Si enciendes SponsorBlock, se consulta
+    su servidor (sponsor.ajay.app) con una parte de la huella (hash) del
+    identificador del video.
 (c) Actualizaciones: como máximo una vez al día, el software consulta la página
     pública de releases de GitHub para saber si hay una versión nueva de sí
     mismo o de Deno. Si aceptas instalar una versión nueva, el instalador se
@@ -183,8 +193,9 @@ ni almacena datos personales ni de uso.
     antes de ejecutarlo; Deno se actualiza del mismo modo, con su huella SHA-256
     verificada.
 
-4.3 En todos los casos la conexión es técnica y unidireccional (descarga de
-recursos) y no implica el envío de datos privados del Usuario al autor.
+4.3 En todos los casos la conexión es técnica (descargar recursos o consultar
+datos) y no implica el envío de datos privados del Usuario al autor. Cada
+servicio consultado aplica sus propias condiciones y su política de privacidad.
 
 
 5. AUSENCIA DE GARANTÍA (secciones 15 y 16 de la AGPL)
@@ -203,7 +214,10 @@ SE HAYA ADVERTIDO DE LA POSIBILIDAD DE TALES DAÑOS.
 
 5.3 Recomendación práctica: trabaja siempre sobre copias de tus archivos
 importantes. El software crea archivos nuevos y no sobrescribe los originales,
-pero ninguna herramienta está libre de fallos.
+con dos excepciones que dependen de ti: el Editor de Metadatos escribe sobre el
+archivo original si desactivas "Guardar como copia" (en video siempre crea una
+copia), y el Renombrador cambia el nombre de los archivos que elijas. Ninguna
+herramienta está libre de fallos.
 
 
 6. USO LEGAL Y CONTENIDO DE TERCEROS
@@ -254,11 +268,11 @@ ENGLISH VERSION:
 LICENSE AND USAGE TERMS
 
 SOFTWARE: DEUS MACHINA | TOOLS (and all its future versions and updates)
-VERSION: 3.1
+VERSION: 4.0
 AUTHOR: Kevin González (DoMiNaTh0R)
 LICENSE: GNU Affero General Public License, version 3 (AGPL-3.0) or later
 SOURCE CODE: https://github.com/DoMiNaTh0R/DEUS-MACHINA-TOOLS
-EFFECTIVE DATE: September 19, 2026
+EFFECTIVE DATE: December 23, 2026
 
 This document summarizes, in plain language, your rights and obligations when
 using this software. The governing legal text is the GNU Affero General Public
@@ -395,14 +409,20 @@ Depending on the module you use, the software relies on:
   a SEPARATE PROCESS.
 - faster-whisper and CTranslate2 (MIT), with OpenAI's Whisper models (MIT), for
   transcription.
-- rembg and the u2net model (MIT) for background removal.
-- yt-dlp (Unlicense), spotDL (MIT) and Deno (MIT) for media downloading; they
-  run as external processes.
+- rembg (MIT) for background removal, with the BiRefNet (MIT) and u2net (Apache
+  2.0) models.
+- yt-dlp (Unlicense), spotDL (MIT) and Deno (MIT) for media downloading. yt-dlp
+  is used as a library inside the program; spotDL and Deno run as external
+  processes.
+- SponsorBlock (optional and off by default) to locate sponsored segments in
+  YouTube videos. Uses SponsorBlock data under the CC BY-NC-SA 4.0 license,
+  which only allows non-commercial use of that data:
+  https://sponsor.ajay.app/
 
-Some of these components (Whisper models, the u2net model, Deno and spotDL) are
-NOT included in the installer: the software downloads them automatically from
-their official repositories the first time they are needed, and they are stored
-on the User's machine.
+Some of these components (Whisper models, the BiRefNet and u2net models, and
+Deno) are NOT included in the installer: the software downloads them
+automatically from their official repositories the first time they are needed,
+and they are stored on the User's machine.
 
 3.5 Python libraries and other components
 Copyright notices and full license texts for every third-party component are in
@@ -417,21 +437,24 @@ store personal or usage data.
 
 4.2 There are functional exceptions where a connection is made:
 (a) Component downloads: if you use a feature whose component is not present
-    locally (Whisper models, the u2net model, Deno or spotDL), the software
-    connects to official public repositories (Hugging Face, GitHub or PyPI)
+    locally (Whisper models, the BiRefNet or u2net models, or Deno), the
+    software connects to official public repositories (Hugging Face or GitHub)
     solely to download it to your machine. yt-dlp updates are downloaded from
     PyPI and verified against their SHA-256 signature before installation.
 (b) Explicit network features: downloading media requires an active connection
-    while in use.
+    while in use. If you ask for a song's lyrics, they are looked up in LRCLIB,
+    YouTube Music and other providers using the song's details (title, artist,
+    album and duration). If you turn SponsorBlock on, its server
+    (sponsor.ajay.app) is queried with part of the hash of the video ID.
 (c) Updates: at most once a day, the software reads GitHub's public releases
     page to find out whether a new version of itself or of Deno exists. If you
     accept installing a new version, the installer is downloaded from GitHub and
     its SHA-256 hash and digital signature are checked before it runs; Deno is
     updated the same way, with its SHA-256 hash verified.
 
-4.3 In every case the connection is technical and one-directional (resource
-download) and involves no transmission of the User's private data to the
-author.
+4.3 In every case the connection is technical (downloading resources or looking
+up data) and involves no transmission of the User's private data to the author.
+Each service queried applies its own terms and privacy policy.
 
 
 5. NO WARRANTY (AGPL sections 15 and 16)
@@ -449,8 +472,11 @@ PROFITS OR FAILURE TO OPERATE WITH OTHER PROGRAMS), EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGES.
 
 5.3 Practical advice: always work on copies of your important files. The
-software writes new files and does not overwrite originals, but no tool is free
-of faults.
+software writes new files and does not overwrite originals, with two exceptions
+that are up to you: the Metadata Editor writes to the original file if you turn
+off "Guardar como copia" (Save as a copy; for video it always creates a copy),
+and the Renamer changes the names of the files you choose. No tool is free of
+faults.
 
 
 6. LEGAL USE AND THIRD-PARTY CONTENT
